@@ -9,7 +9,7 @@ SCAN_TABLE = os.getenv("WASTE_SCAN_TABLE", "scm_scans")
 COMPANY_ID = int(os.getenv("WASTE_COMPANY_ID", "312"))
 WEIGHT_MULTIPLIER = float(os.getenv("WASTE_WEIGHT_MULTIPLIER", "100"))
 ABNORMAL_MULTIPLIER = float(os.getenv("WASTE_ABNORMAL_MULTIPLIER", "1.2"))
-FIXED_DEVICE_SERIALS = [s.strip() for s in os.getenv("WASTE_FIXED_DEVICE_SERIAL", "AGFW26010,CFSO13").split(",") if s.strip()]
+FIXED_DEVICE_SERIALS = [s.strip() for s in os.getenv("WASTE_FIXED_DEVICE_SERIAL", "ELR01").split(",") if s.strip()]
 
 
 def _table() -> str:
@@ -18,7 +18,7 @@ def _table() -> str:
 
 def _json_value_expr(path: str) -> str:
     return (
-        f"CASE WHEN JSON_VALID(request) "
+        f"CASE WHEN JSON_VALID(request) "r
         f"THEN JSON_UNQUOTE(JSON_EXTRACT(request, '{path}')) "
         f"ELSE NULL END"
     )
@@ -38,9 +38,7 @@ def _waste_type_expr() -> str:
 
 
 DEVICE_SITE_NAMES: dict[str, str] = {
-    "AGFW26010": "Morgan stanley (Mumbai)",
-    "CFS013": "Morgan stanley 2 (Mumbai)",
-    "CFSO13": "Morgan stanley 2 (Mumbai)",
+    "ELR01": "Elior",
 }
 
 

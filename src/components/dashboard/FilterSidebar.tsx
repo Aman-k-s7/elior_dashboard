@@ -115,11 +115,10 @@ function MultiSelectDropdown({
 }
 
 
-const FIXED_DEVICE_SERIALS = ["AGFW26010", "CFSO13"];
+const FIXED_DEVICE_SERIALS = ["ELR01"];
 
 const DEVICE_NAMES: Record<string, string> = {
-  "AGFW26010": "Morgan Stanley",
-  "CFSO13": "Morgan Stanley 2",
+  "ELR01": "Elior",
 };
 
 interface FilterSidebarProps {
