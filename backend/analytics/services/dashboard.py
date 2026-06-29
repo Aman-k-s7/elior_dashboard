@@ -6,7 +6,7 @@ from django.db import connection
 
 
 SCAN_TABLE = os.getenv("WASTE_SCAN_TABLE", "scm_scans")
-COMPANY_ID = int(os.getenv("WASTE_COMPANY_ID", "312"))
+COMPANY_ID = int(os.getenv("WASTE_COMPANY_ID", "376"))
 WEIGHT_MULTIPLIER = float(os.getenv("WASTE_WEIGHT_MULTIPLIER", "100"))
 ABNORMAL_MULTIPLIER = float(os.getenv("WASTE_ABNORMAL_MULTIPLIER", "1.2"))
 FIXED_DEVICE_SERIALS = [s.strip() for s in os.getenv("WASTE_FIXED_DEVICE_SERIAL", "ELR01").split(",") if s.strip()]
